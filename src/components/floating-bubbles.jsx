@@ -2,10 +2,13 @@
 
 import { useRef, useMemo } from "react"
 import { useFrame } from "@react-three/fiber"
+import { useTheme } from "next-themes"
 import * as THREE from "three"
 
 export function FloatingBubbles({ count = 20 }) {
   const meshRef = useRef(null)
+  const { resolvedTheme } = useTheme()
+  const isLight = resolvedTheme === "light"
   
   const particles = useMemo(() => {
     const temp = []
@@ -49,13 +52,13 @@ export function FloatingBubbles({ count = 20 }) {
     <instancedMesh ref={meshRef} args={[null, null, count]}>
       <sphereGeometry args={[0.2, 32, 32]} />
       <meshStandardMaterial 
-        color="#60a5fa" 
+        color={isLight ? "#60a5fa" : "#60a5fa"}
         transparent 
-        opacity={0.6} 
-        metalness={1} 
-        roughness={0}
-        emissive="#1e40af"
-        emissiveIntensity={0.5}
+        opacity={isLight ? 0.22 : 0.6} 
+        metalness={isLight ? 0.2 : 1} 
+        roughness={isLight ? 0.3 : 0}
+        emissive={isLight ? "#93c5fd" : "#1e40af"}
+        emissiveIntensity={isLight ? 0.15 : 0.5}
       />
     </instancedMesh>
   )

@@ -2,9 +2,12 @@
 
 import { useRef } from "react"
 import { useFrame } from "@react-three/fiber"
+import { useTheme } from "next-themes"
 
 export function FloatingCube() {
   const meshRef = useRef(null)
+  const { resolvedTheme } = useTheme()
+  const isLight = resolvedTheme === "light"
 
   useFrame((state, delta) => {
     if (meshRef.current) {
@@ -17,7 +20,12 @@ export function FloatingCube() {
   return (
     <mesh ref={meshRef} position={[2, 0, 0]}>
       <boxGeometry args={[1, 1, 1]} />
-      <meshStandardMaterial color="#34d399" transparent opacity={0.8} wireframe />
+      <meshStandardMaterial
+        color={isLight ? "#059669" : "#34d399"}
+        transparent
+        opacity={isLight ? 0.25 : 0.8}
+        wireframe
+      />
     </mesh>
   )
 }

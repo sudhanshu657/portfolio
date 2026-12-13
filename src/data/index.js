@@ -2,8 +2,8 @@ export const workExperience = [
   {
     id: 4,
     company: "Great Developers Info Tech Pvt Ltd",
-    position: "SDE Intern",
-    duration: "25 May 2026 - Present",
+    position: "Software Developer",
+    duration: "25 May 2026 - 25 Dec 2026",
     location: "Noida, Uttar Pradesh (Onsite)",
     description:
       "Working on .NET C# framework, HeidiSQL as database, integrating multiple APIs, working on UI enhancement, and many more.",
@@ -12,8 +12,8 @@ export const workExperience = [
   {
     id: 1,
     company: "Devphant Informatica Ltd",
-    position: "Full Stack Engineer",
-    duration: "16 March 2026 - 3 June 2026",
+    position: "Full Stack Engineer Intern",
+    duration: "16 jan 2026 - 3 May 2026",
     location: "Remote",
     description:
       "Working on multiple websites with a focus on robust backend API design and frontend integration. Implementing scalable solutions using Spring Boot, Next.js, and SQL.",
@@ -22,8 +22,8 @@ export const workExperience = [
   {
     id: 2,
     company: "Carbon Clock",
-    position: "Full Stack Developer",
-    duration: "18 Feb 2026 - Present",
+    position: "FreeLancer",
+    duration: "18 Feb 2026 - 30 may 2026",
     location: "Remote",
     link: "https://www.carbonclock.in/",
     description:
@@ -49,7 +49,7 @@ export const education = [
     degree: "Bachelor of Technology in Computer Science",
     duration: "November 2022 - May 2026",
     location: "Gorakhpur, Uttar Pradesh, India",
-    cgpa: "8/10",
+    cgpa: "7.78/10",
   },
   {
     id: 2,
@@ -70,6 +70,15 @@ export const education = [
 ];
 
 export const projects = [
+  {
+    title: "Recruit AI – AI Powered ATS",
+    description:
+      "AI-powered ATS with single/bulk resume parsing, candidate scoring (0–100), skill matching, drag-and-drop hiring pipelines, AI-generated timed assessments with instant grading, and a role-based Candidate Portal with automated stage notifications.",
+    image: "/ats.png",
+    tech: ["TypeScript", "Python", "liteparse (OCRia-nano-1)", "Neon"],
+    github: "https://github.com/sudhanshu657/recruit-CRM",
+    demo: "https://recruit-crm-navy.vercel.app/",
+  },
   {
     title: "Carbon Clock website",
     description:
@@ -117,23 +126,81 @@ export const projects = [
   },
 ];
 
+export const skillCategories = [
+  {
+    category: "Languages",
+    items: [
+      { name: "Java", src: "/java (2).png" },
+      { name: "Python", badge: "Py", color: "bg-yellow-500/15 text-yellow-600 dark:text-yellow-300 border-yellow-500/30" },
+      { name: "C#", badge: "C#", color: "bg-purple-500/15 text-purple-600 dark:text-purple-300 border-purple-500/30" },
+      { name: "JavaScript", src: "/js (2).png" },
+      { name: "TypeScript", src: "/typescript.png" },
+      { name: "SQL", src: "/database (2).png" },
+    ],
+  },
+  {
+    category: "Backend",
+    items: [
+      { name: "ASP.NET Core", badge: ".NET", color: "bg-violet-500/15 text-violet-600 dark:text-violet-300 border-violet-500/30" },
+      { name: "Entity Framework", badge: "EF", color: "bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border-indigo-500/30" },
+      { name: "Spring Boot", badge: "SB", color: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border-emerald-500/30" },
+      { name: "Node.js", src: "/nodejs.png" },
+      { name: "Express.js", src: "/express (2).png" },
+      { name: "REST APIs", src: "/api03.svg" },
+    ],
+  },
+  {
+    category: "Frontend",
+    items: [
+      { name: "React.js", src: "/react (2).png" },
+      { name: "Next.js", src: "/next03.svg" },
+      { name: "Redux Toolkit", badge: "Rdx", color: "bg-purple-500/15 text-purple-600 dark:text-purple-300 border-purple-500/30" },
+      { name: "Tailwind CSS", src: "/tailwind.svg" },
+      { name: "Bootstrap", badge: "B", color: "bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border-indigo-500/30" },
+      { name: "HTML5", src: "/html (2).png" },
+      { name: "CSS3", src: "/css (1).png" },
+    ],
+  },
+  {
+    category: "Database & Cloud",
+    items: [
+      { name: "SQL Server", badge: "SQL", color: "bg-red-500/15 text-red-600 dark:text-red-300 border-red-500/30" },
+      { name: "MySQL", src: "/mysql03.svg" },
+      { name: "MongoDB", src: "/mongo03.svg" },
+      { name: "Docker", badge: "Dkr", color: "bg-sky-500/15 text-sky-600 dark:text-sky-300 border-sky-500/30" },
+      { name: "AWS", badge: "AWS", color: "bg-amber-500/15 text-amber-600 dark:text-amber-300 border-amber-500/30" },
+    ],
+  },
+  {
+    category: "Tools & AI",
+    items: [
+      { name: "Git", src: "/git (2).png" },
+      { name: "GitHub", src: "/github03.svg" },
+      { name: "Postman", src: "/postman (2).png" },
+      { name: "LLM Integration", badge: "LLM", color: "bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border-cyan-500/30" },
+      { name: "RAG", badge: "RAG", color: "bg-teal-500/15 text-teal-600 dark:text-teal-300 border-teal-500/30" },
+    ],
+  },
+];
+
 export const skills = [
-  { src: "/c.png", alt: "C" },
-  { src: "/html (2).png", alt: "Html" },
-  { src: "/java (2).png", alt: "CSS" },
-  { src: "/js (2).png", alt: "Javascript" },
-  { src: "/react (2).png", alt: "React" },
-  { src: "/mongo03.svg", alt: "MongoDB" },
+  { src: "/java (2).png", alt: "Java" },
+  { src: "/js (2).png", alt: "JavaScript" },
+  { src: "/typescript.png", alt: "TypeScript" },
+  { src: "/react (2).png", alt: "React.js" },
+  { src: "/next03.svg", alt: "Next.js" },
   { src: "/nodejs.png", alt: "Node.js" },
-  { src: "/express (2).png", alt: "Express" },
-  { src: "/tailwind.svg", alt: "TailwindCSS" },
-  { src: "/database (2).png", alt: "Framer Motion" },
-  { src: "/css (1).png", alt: "Threejs" },
-  { src: "/next03.svg", alt: "Nextjs" },
-  { src: "/github03.svg", alt: "Git" },
-  { src: "/typescript.png", alt: "Typescript" },
-  { src: "/api03.svg", alt: "API" },
+  { src: "/express (2).png", alt: "Express.js" },
+  { src: "/tailwind.svg", alt: "Tailwind CSS" },
+  { src: "/html (2).png", alt: "HTML5" },
+  { src: "/css (1).png", alt: "CSS3" },
+  { src: "/database (2).png", alt: "SQL" },
   { src: "/mysql03.svg", alt: "MySQL" },
+  { src: "/mongo03.svg", alt: "MongoDB" },
+  { src: "/api03.svg", alt: "REST APIs" },
+  { src: "/git (2).png", alt: "Git" },
+  { src: "/github03.svg", alt: "GitHub" },
+  { src: "/postman (2).png", alt: "Postman" },
 ];
 
 export const socialLinks = [
@@ -145,5 +212,5 @@ export const heroData = {
   title: "Fullstack & Software Developer",
   subtitle: "I am constantly learning and adapting to new technologies to grow as a software engineer.",
   tagline: "Code. Create. Scale.",
-  cvPath: "/sudhanshu.pdf",
+  cvPath: "/myresume (13).pdf",
 };

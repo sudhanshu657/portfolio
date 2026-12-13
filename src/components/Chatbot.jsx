@@ -318,10 +318,11 @@ export default function Chatbot() {
     <>
       <motion.button
         onClick={() => setOpen(true)}
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-white flex items-center justify-center shadow-lg hover:scale-110 transition"
+        aria-label="Open AI Assistant"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-white flex items-center justify-center shadow-lg hover:scale-110 transition cursor-pointer"
         whileTap={{ scale: 0.95 }}
       >
-        <Bot className="w-6 h-6" />
+        <Bot className="w-5 h-5 sm:w-6 sm:h-6" />
       </motion.button>
 
       <AnimatePresence>
@@ -331,7 +332,7 @@ export default function Chatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 50, scale: 0.95 }}
             transition={{ duration: 0.25 }}
-            className="fixed bottom-24 right-6 z-50 w-80 max-h-[500px] bg-black/90 border border-white/10 rounded-xl shadow-2xl flex flex-col overflow-hidden"
+            className="fixed bottom-20 sm:bottom-24 left-3 right-3 sm:left-auto sm:right-6 z-50 sm:w-80 max-h-[min(70vh,500px)] bg-black/90 border border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden backdrop-blur-xl"
           >
             <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-black/70">
               <div className="flex items-center gap-2 text-white font-semibold">
@@ -371,7 +372,7 @@ export default function Chatbot() {
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && sendMessage()}
                 placeholder="Type your message..."
-                className="flex-1 bg-gray-900 text-white placeholder-gray-400 px-3 py-2 rounded-md outline-none focus:ring-2 focus:ring-blue-500"
+                className="flex-1 min-w-0 bg-gray-900 text-white placeholder-gray-400 px-3 py-2 text-sm rounded-md outline-none focus:ring-2 focus:ring-blue-500"
               />
               <button
                 onClick={sendMessage}

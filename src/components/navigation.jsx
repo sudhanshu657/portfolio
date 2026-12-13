@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Button } from "@/components/ui/button"
-import { Menu, X } from "lucide-react"
+import { useTheme } from "next-themes"
+import { Menu, X, Sun, Moon } from "lucide-react"
 
 const navItems = [
   { name: "Home", href: "#hero" },
@@ -18,13 +18,19 @@ export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState("hero")
+  const [mounted, setMounted] = useState(false)
+  const { resolvedTheme, setTheme } = useTheme()
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50)
 
-      const sections = navItems.map(item => item.href.substring(1))
-      for (const section of sections.reverse()) {
+      const sections = navItems.map((item) => item.href.substring(1))
+      for (const section of [...sections].reverse()) {
         const el = document.getElementById(section)
         if (el) {
           const rect = el.getBoundingClientRect()
@@ -35,7 +41,7 @@ export function Navigation() {
         }
       }
     }
-    window.addEventListener("scroll", handleScroll)
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
@@ -43,127 +49,139 @@ export function Navigation() {
     if (e) e.preventDefault()
     const id = href.substring(1)
     const element = document.getElementById(id)
-    
+
     if (element) {
-      const offset = 80
+      const offset = 96
       const elementPosition = element.getBoundingClientRect().top + window.scrollY
       const offsetPosition = elementPosition - offset
 
-      // If mobile menu is open, close it first and wait slightly for the layout to stabilize
       if (isMobileMenuOpen) {
         setIsMobileMenuOpen(false)
         setTimeout(() => {
           window.scrollTo({
             top: offsetPosition,
-            behavior: "smooth"
+            behavior: "smooth",
           })
         }, 100)
       } else {
         window.scrollTo({
           top: offsetPosition,
-          behavior: "smooth"
+          behavior: "smooth",
         })
       }
     }
   }
 
+  const toggleTheme = () => {
+    setTheme(resolvedTheme === "dark" ? "light" : "dark")
+  }
+
+  const isDark = !mounted || resolvedTheme === "dark"
+
   return (
     <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled || isMobileMenuOpen 
-          ? "bg-background/95 backdrop-blur-xl border-b border-white/10" 
-          : "bg-transparent"
-      }`}
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      className="fixed top-3 sm:top-5 left-0 right-0 z-50 flex flex-col items-center px-3 sm:px-4 pointer-events-none"
     >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <div className="flex items-center justify-between ml-2 md:ml-5 mr-2 md:mr-7">
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            className="text-2xl sm:text-3xl font-bold font-work-sans flex items-center tracking-tight"
-          >
-            <span className="text-blue-500 mr-1">&lt;</span>
-            <span className="bg-gradient-to-r from-blue-400 via-blue-500 to-blue-600 bg-clip-text text-transparent">
-              Sudh
-            </span>
-            <span className="text-blue-500 ml-1">/&gt;</span>
-          </motion.div>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
-            {navItems.map((item, index) => (
-              <motion.a
+      {/* Floating Rounded Pill Navbar */}
+      <div
+        className={`pointer-events-auto flex items-center gap-1 sm:gap-2 rounded-full border px-3 sm:px-5 py-2 backdrop-blur-xl transition-all duration-300 ${
+          isScrolled
+            ? "bg-white/80 dark:bg-[#0b0e1a]/85 border-black/10 dark:border-white/20 shadow-[0_10px_35px_rgba(0,0,0,0.45)]"
+            : "bg-white/70 dark:bg-[#0b0e1a]/65 border-black/10 dark:border-white/15 shadow-[0_8px_30px_rgba(0,0,0,0.3)]"
+        }`}
+      >
+        {/* Desktop Links */}
+        <div className="hidden md:flex items-center gap-1 lg:gap-2">
+          {navItems.map((item) => {
+            const isActive = activeSection === item.href.substring(1)
+            return (
+              <a
                 key={item.name}
                 href={item.href}
                 onClick={(e) => scrollToSection(e, item.href)}
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ scale: 1.1 }}
-                className={`transition-colors duration-200 font-medium text-sm lg:text-base ${
-                  activeSection === item.href.substring(1) ? "text-primary" : "text-foreground/70 hover:text-primary"
+                className={`relative px-3 lg:px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-200 ${
+                  isActive
+                    ? "text-foreground dark:text-white"
+                    : "text-foreground/65 dark:text-slate-300/80 hover:text-foreground dark:hover:text-white"
                 }`}
               >
+                {isActive && (
+                  <motion.span
+                    layoutId="activeNavPill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-black/5 dark:bg-white/10 -z-10"
+                  />
+                )}
                 {item.name}
-              </motion.a>
-            ))}
-          </div>
-
-          {/* Mobile Menu Toggle */}
-          <div className="md:hidden flex items-center space-x-2">
-            <Button 
-              variant="ghost" 
-              size="icon" 
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="h-12 w-12 text-foreground"
-            >
-              {isMobileMenuOpen ? <X className="h-8 w-8" /> : <Menu className="h-8 w-8" />}
-            </Button>
-          </div>
+              </a>
+            )
+          })}
         </div>
 
-        {/* Mobile Menu */}
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.4, ease: "circOut" }}
-              className="md:hidden overflow-hidden"
-            >
-              <div className="py-6 px-4 flex flex-col items-start space-y-1.5 border-t border-white/5 mt-4">
-                {navItems.map((item, index) => {
-                  const isActive = activeSection === item.href.substring(1)
-                  return (
-                    <motion.a
-                      key={item.name}
-                      href={item.href}
-                      initial={{ opacity: 0, x: -30 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.05 }}
-                      onClick={(e) => scrollToSection(e, item.href)}
-                      className={`w-full py-2.5 px-4 rounded-xl text-lg font-semibold transition-all duration-300 flex items-center group ${
-                        isActive 
-                          ? "bg-blue-600/10 text-blue-400" 
-                          : "text-foreground/70 hover:text-foreground hover:bg-white/5"
-                      }`}
-                    >
-                      <motion.span 
-                        animate={isActive ? { x: 5 } : { x: 0 }}
-                        className="flex items-center"
-                      >
-                        {item.name}
-                      </motion.span>
-                    </motion.a>
-                  )
-                })}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* Mobile Label / Active Section */}
+        <span className="md:hidden pl-2 pr-1 text-sm font-medium text-foreground/90 dark:text-slate-200 capitalize">
+          {navItems.find((item) => item.href.substring(1) === activeSection)?.name || "Menu"}
+        </span>
+
+        {/* Divider */}
+        <div className="h-5 w-px bg-black/10 dark:bg-white/15 mx-1 sm:mx-2" />
+
+        {/* Theme Toggle Button */}
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label="Toggle theme"
+          className="flex h-8 w-8 items-center justify-center rounded-full border border-black/10 dark:border-white/15 bg-black/5 dark:bg-white/5 text-foreground/80 dark:text-slate-200 hover:bg-black/10 dark:hover:bg-white/15 transition-colors cursor-pointer"
+        >
+          {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+        </button>
+
+        {/* Mobile Menu Toggle */}
+        <button
+          type="button"
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label="Toggle navigation menu"
+          className="md:hidden flex h-8 w-8 items-center justify-center rounded-full text-foreground/80 dark:text-slate-200 hover:bg-black/10 dark:hover:bg-white/10 transition-colors cursor-pointer"
+        >
+          {isMobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+        </button>
       </div>
+
+      {/* Mobile Dropdown Menu */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.96 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="pointer-events-auto md:hidden mt-2.5 w-[min(90vw,16rem)] rounded-2xl border border-black/10 dark:border-white/15 bg-white/95 dark:bg-[#0b0e1a]/95 backdrop-blur-xl p-2 shadow-[0_12px_40px_rgba(0,0,0,0.45)]"
+          >
+            <div className="flex flex-col gap-1">
+              {navItems.map((item) => {
+                const isActive = activeSection === item.href.substring(1)
+                return (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    onClick={(e) => scrollToSection(e, item.href)}
+                    className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
+                      isActive
+                        ? "bg-black/10 dark:bg-white/10 text-foreground dark:text-white"
+                        : "text-foreground/70 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 hover:text-foreground dark:hover:text-white"
+                    }`}
+                  >
+                    {item.name}
+                  </a>
+                )
+              })}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.nav>
   )
 }

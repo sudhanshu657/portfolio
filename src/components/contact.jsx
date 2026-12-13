@@ -99,7 +99,7 @@ export function Contact() {
           className="text-center mb-16"
         >
           <motion.h2 
-            className="text-4xl md:text-5xl font-bold font-work-sans mb-6 bg-gradient-to-r from-white via-blue-100 to-emerald-200 bg-clip-text text-transparent"
+            className="text-3xl sm:text-4xl md:text-5xl font-bold font-work-sans mb-4 sm:mb-6 bg-gradient-to-r from-slate-900 via-blue-700 to-emerald-600 dark:from-white dark:via-blue-100 dark:to-emerald-200 bg-clip-text text-transparent"
             initial={{ scale: 0.8, opacity: 0 }}
             animate={isInView ? { scale: 1, opacity: 1 } : { scale: 0.8, opacity: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -107,7 +107,7 @@ export function Contact() {
             Get In Touch
           </motion.h2>
           <motion.p 
-            className="text-lg text-gray-200 max-w-3xl mx-auto leading-relaxed"
+            className="text-lg text-slate-600 dark:text-gray-200 max-w-3xl mx-auto leading-relaxed"
             initial={{ y: 20, opacity: 0 }}
             animate={isInView ? { y: 0, opacity: 1 } : { y: 20, opacity: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -116,7 +116,7 @@ export function Contact() {
           </motion.p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
           {/* Contact Information */}
           <motion.div
             initial={{ opacity: 0, x: -50, rotateY: -15 }}
@@ -135,7 +135,7 @@ export function Contact() {
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.6, delay: 0.3 }}
             >
-              <h2 className="text-2xl font-bold mb-6 font-work-sans text-white">Let's Connect</h2>
+              <h2 className="text-2xl font-bold mb-6 font-work-sans text-slate-900 dark:text-white">Let's Connect</h2>
             </motion.div>
 
             <div className="space-y-4">
@@ -158,7 +158,7 @@ export function Contact() {
                     transition: { duration: 0.3 }
                   }}
                   whileTap={{ scale: 0.95 }}
-                  className="flex items-center space-x-4 p-4 rounded-lg bg-gray-800/50 hover:bg-gray-700/70 transition-all duration-300 backdrop-blur-sm border border-gray-600/30 hover:border-gray-500/50 group cursor-pointer"
+                  className="flex items-center space-x-4 p-4 rounded-lg bg-white/80 dark:bg-gray-800/50 hover:bg-white dark:hover:bg-gray-700/70 shadow-sm dark:shadow-none transition-all duration-300 backdrop-blur-sm border border-slate-200 dark:border-gray-600/30 hover:border-slate-300 dark:hover:border-gray-500/50 group cursor-pointer"
                 >
                   <motion.div 
                     className="flex-shrink-0"
@@ -173,9 +173,10 @@ export function Contact() {
                     initial={{ x: 0 }}
                     whileHover={{ x: 5 }}
                     transition={{ duration: 0.3 }}
+                    className="min-w-0"
                   >
-                    <h4 className="font-semibold text-white group-hover:text-emerald-200 transition-colors duration-300">{info.title}</h4>
-                    <p className="text-gray-300 group-hover:text-gray-200 transition-colors duration-300">{info.value}</p>
+                    <h4 className="font-semibold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-200 transition-colors duration-300">{info.title}</h4>
+                    <p className="text-sm sm:text-base break-all text-slate-600 dark:text-gray-300 group-hover:text-slate-900 dark:group-hover:text-gray-200 transition-colors duration-300">{info.value}</p>
                   </motion.div>
                 </motion.a>
               ))}
@@ -195,10 +196,10 @@ export function Contact() {
             }}
             whileHover={{ y: -10, transition: { duration: 0.3 } }}
           >
-            <Card className="bg-gray-800/50 backdrop-blur-sm border border-gray-600/30 hover:border-gray-500/50 transition-all duration-300 group overflow-hidden">
-              <CardContent className="p-8">
+            <Card className="bg-white/85 dark:bg-gray-800/50 backdrop-blur-sm shadow-md dark:shadow-none border border-slate-200 dark:border-gray-600/30 hover:border-slate-300 dark:hover:border-gray-500/50 transition-all duration-300 group overflow-hidden">
+              <CardContent className="p-5 sm:p-8">
                 <motion.h3 
-                  className="text-2xl font-bold mb-6 font-work-sans text-white group-hover:text-emerald-200 transition-colors duration-300"
+                  className="text-2xl font-bold mb-6 font-work-sans text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-200 transition-colors duration-300"
                   initial={{ opacity: 0, y: 20 }}
                   animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                   transition={{ duration: 0.6, delay: 0.5 }}
@@ -214,8 +215,8 @@ export function Contact() {
                     exit={{ opacity: 0, y: -10 }}
                     className={`mb-6 p-4 rounded-lg flex items-center space-x-2 ${
                       submitStatus === 'success' 
-                        ? 'bg-green-800/30 border border-green-600/50 text-green-200' 
-                        : 'bg-red-800/30 border border-red-600/50 text-red-200'
+                        ? 'bg-green-100 dark:bg-green-800/30 border border-green-300 dark:border-green-600/50 text-green-800 dark:text-green-200' 
+                        : 'bg-red-100 dark:bg-red-800/30 border border-red-300 dark:border-red-600/50 text-red-800 dark:text-red-200'
                     }`}
                   >
                     {submitStatus === 'success' ? (
@@ -246,7 +247,7 @@ export function Contact() {
                       onChange={handleChange}
                       required
                       disabled={isSubmitting}
-                      className="bg-gray-700/50 border-gray-600/50 text-white placeholder:text-gray-400 focus:border-emerald-500 focus:ring-emerald-500/20 transition-all duration-300 disabled:opacity-50"
+                      className="bg-slate-50 dark:bg-gray-700/50 border-slate-300 dark:border-gray-600/50 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-gray-400 focus:border-emerald-500 focus:ring-emerald-500/20 transition-all duration-300 disabled:opacity-50"
                     />
                   </motion.div>
                   <motion.div
@@ -264,7 +265,7 @@ export function Contact() {
                       onChange={handleChange}
                       required
                       disabled={isSubmitting}
-                      className="bg-gray-700/50 border-gray-600/50 text-white placeholder:text-gray-400 focus:border-emerald-500 focus:ring-emerald-500/20 transition-all duration-300 disabled:opacity-50"
+                      className="bg-slate-50 dark:bg-gray-700/50 border-slate-300 dark:border-gray-600/50 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-gray-400 focus:border-emerald-500 focus:ring-emerald-500/20 transition-all duration-300 disabled:opacity-50"
                     />
                   </motion.div>
                   <motion.div
@@ -282,7 +283,7 @@ export function Contact() {
                       required
                       rows={5}
                       disabled={isSubmitting}
-                      className="bg-gray-700/50 border-gray-600/50 text-white placeholder:text-gray-400 focus:border-emerald-500 focus:ring-emerald-500/20 resize-none transition-all duration-300 disabled:opacity-50"
+                      className="bg-slate-50 dark:bg-gray-700/50 border-slate-300 dark:border-gray-600/50 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-gray-400 focus:border-emerald-500 focus:ring-emerald-500/20 resize-none transition-all duration-300 disabled:opacity-50"
                     />
                   </motion.div>
                   <motion.div 
@@ -325,14 +326,14 @@ export function Contact() {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.8, delay: 1.0 }}
-          className="text-center mt-16 pt-8 border-t border-gray-600/30"
+          className="text-center mt-16 pt-8 border-t border-slate-200 dark:border-gray-600/30"
         >
           <motion.p 
-            className="text-gray-300"
+            className="text-slate-600 dark:text-gray-300"
             whileHover={{ scale: 1.05 }}
             transition={{ duration: 0.3 }}
           >
-            © 2025 All rights reserved
+            © 2026 All rights reserved
           </motion.p>
         </motion.div>
       </div>

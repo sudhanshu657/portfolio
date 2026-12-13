@@ -28,28 +28,28 @@ export function Projects() {
         >
           <div className="flex items-center justify-center gap-3 mb-6 md:mb-8">
             <motion.div
-              className="w-10 h-10 md:w-12 md:h-12 bg-white/10 rounded-full flex items-center justify-center"
+              className="w-10 h-10 md:w-12 md:h-12 bg-blue-500/10 dark:bg-white/10 border border-blue-500/20 dark:border-transparent rounded-full flex items-center justify-center"
               animate={{
                 boxShadow: ["0 0 0px rgba(59, 130, 246, 0)", "0 0 20px rgba(59, 130, 246, 0.3)", "0 0 0px rgba(59, 130, 246, 0)"]
               }}
               transition={{ duration: 2, repeat: Infinity }}
             >
-              <Code className="w-5 h-5 md:w-6 md:h-6 text-blue-400" />
+              <Code className="w-5 h-5 md:w-6 md:h-6 text-blue-600 dark:text-blue-400" />
             </motion.div>
-            <h2 className="text-4xl md:text-5xl font-bold text-white font-work-sans">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 dark:text-white font-work-sans">
               Featured Projects
             </h2>
           </div>
 
-          <p className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg md:text-xl text-slate-600 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
             A glimpse of my recent work, reflecting{" "}
-            <span className="font-semibold text-blue-400">modern web development</span>{" "}
-            skills, <span className="font-semibold text-blue-400">problem-solving</span>,
-            and <span className="font-semibold text-blue-400">attention to detail</span>.
+            <span className="font-semibold text-blue-600 dark:text-blue-400">modern web development</span>{" "}
+            skills, <span className="font-semibold text-blue-600 dark:text-blue-400">problem-solving</span>,
+            and <span className="font-semibold text-blue-600 dark:text-blue-400">attention to detail</span>.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-20 max-w-4xl mx-auto px-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-7xl mx-auto sm:px-4">
           {projects.map((project, index) => (
             <motion.div
               key={project.title}
@@ -63,9 +63,9 @@ export function Projects() {
                 damping: 15
               }}
               whileHover={{ y: -10, transition: { duration: 0.3 } }}
-              className="max-w-md mx-auto"
+              className="w-full"
             >
-              <Card className="group overflow-hidden hover:shadow-xl transition-all duration-300 bg-card/50 backdrop-blur-sm h-full border border-white/10">
+              <Card className="group overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 bg-white/85 dark:bg-card/50 backdrop-blur-sm h-full border border-slate-200 dark:border-white/10">
                 <div className="relative h-48 w-full overflow-hidden">
                   <Image
                     src={project.image}
@@ -176,7 +176,7 @@ export function Projects() {
                       size="sm"
                       variant="outline"
                       onClick={() => handleLinkClick(project.github)}
-                      className="flex-1 text-xs py-2 border-white/20 hover:bg-white/10"
+                      className="flex-1 text-xs py-2 border-slate-300 dark:border-white/20 hover:bg-slate-100 dark:hover:bg-white/10"
                     >
                       <Github className="w-3 h-3 mr-1" />
                       GitHub
