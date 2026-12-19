@@ -80,6 +80,15 @@ export const projects = [
     demo: "https://recruit-crm-navy.vercel.app/",
   },
   {
+    title: "Medico – Healthcare CRM & AI Platform",
+    description:
+      "3-portal healthcare platform (Patient, Doctor, Admin) with concurrency-safe live slot booking, automated CBC/LFT/KFT/Lipid lab report analysis from PDFs or photos, and encrypted 24/7 AI Doctor voice consultations with emergency detection.",
+    image: "/medico.png",
+    tech: ["Next.js", "FastAPI", "Python", "JWT", "Neon PostgreSQL", "Tailwind CSS"],
+    github: "https://github.com/sudhanshu657/MediAI",
+    demo: "https://medi-ai-coral-chi.vercel.app/",
+  },
+  {
     title: "Carbon Clock website",
     description:
       "A green sustainability platform providing sustainability solutions and offering certificates to users through learning programs.",
